@@ -3,7 +3,7 @@
 
   // In-page nav: scroll the section to just below the sticky nav.
   // Do not scrollIntoView the chip — that used to fight the section jump.
-  var nav = document.querySelector(".nav");
+  var nav = document.querySelector(".topbars") || document.querySelector(".nav");
 
   function openDetailsFor(el) {
     if (!el) return;

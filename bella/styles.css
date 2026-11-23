@@ -39,7 +39,7 @@
 
 html {
   font-size: 1.125rem;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 8.5rem;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -70,13 +70,56 @@ label:focus-visible {
   margin-inline: auto;
 }
 
-/* Sticky colour-coded nav */
+/* Page switcher + sticky colour-coded nav */
+.topbars {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.pages {
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+  padding: 0.45rem 0.6rem 0.35rem;
+}
+.pages-inner {
+  width: min(100%, 54rem);
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.pages a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+.pages a:hover {
+  background: var(--ink);
+  color: #fff;
+}
+.pages a[aria-current="page"] {
+  background: var(--ink);
+  color: #fff;
+}
 .nav {
   position: sticky;
   top: 0;
   z-index: 20;
   background: var(--nav);
   padding: 0.45rem 0.6rem;
+}
+.topbars .nav {
+  position: static;
 }
 .nav-inner {
   width: min(100%, 54rem);
@@ -104,6 +147,11 @@ label:focus-visible {
 .nav a[href="#your-list"] { background: #4a4a4a; }
 .nav a[href="#questions"] { background: var(--slate); }
 .nav a[href="#dates"] { background: var(--terra-ink); }
+.nav a[href="#going-on"] { background: var(--terra-ink); }
+.nav a[href="#day-to-day"] { background: var(--teal); }
+.nav a[href="#exercises"] { background: var(--gold); color: #1f1f1f; }
+.nav a[href="#progress"] { background: var(--slate); }
+.nav a[href="#contacts"] { background: #4a4a4a; }
 
 /* Header */
 .hero {
