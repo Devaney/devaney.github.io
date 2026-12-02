@@ -36,7 +36,7 @@ assert(byName.Nial.starter === "Sourdough" && byName.Nial.main === "Beef" && byN
 assert(byName.Karim.starter === "Soup" && byName.Karim.main === "Turkey" && byName.Karim.pudding === "Christmas pudding", "Karim");
 assert(byName.James.starter === "Soup" && byName.James.main === "Beef" && byName.James.pudding === "Clementine posset", "James");
 assert(byName.Liam.starter === "Soup" && byName.Liam.main === "Turkey" && byName.Liam.pudding === "Clementine posset", "Liam");
-assert(byName.Chris.starter === "Croquettes" && byName.Chris.main === "Turkey" && byName.Chris.pudding === "Brownie", "Chris");
+assert(byName.Chris.starter === "Croquettes" && byName.Chris.main === "Turkey" && byName.Chris.pudding === "Dark chocolate brownie", "Chris");
 assert(!byName.Jason.starter && !byName.Jason.main && !byName.Jason.pudding, "Jason not ordered");
 
 const blob = page + "\n" + JSON.stringify(orders);
