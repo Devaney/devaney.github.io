@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="googlebot" content="noindex,nofollow">
+  <title>Christmas meal</title>
+  <meta name="description" content="Time, place, and orders for the Christmas meal.">
+  <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+  <style>
+    :root {
+      --green: #10281f;
+      --green-mid: #1e4d38;
+      --cream: #f3ecdf;
+      --card: #fff9f0;
+      --ink: #1b1714;
+      --muted: #3d342c;
+      --gold: #f0d48a;
+      --gold-deep: #f3e2b0;
+      --red: #7a1830;
+      --red-ink: #7a1a28;
+      --line: #e4d8c4;
+      --safe-t: env(safe-area-inset-top, 0px);
+      --safe-b: env(safe-area-inset-bottom, 0px);
+      --safe-l: env(safe-area-inset-left, 0px);
+      --safe-r: env(safe-area-inset-right, 0px);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.5;
+      color: var(--cream);
+      background: var(--green);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 0;
+    }
+    .skip:focus {
+      left: 12px;
+      top: 12px;
+      z-index: 20;
+      background: var(--card);
+      color: var(--ink);
+      padding: 8px 12px;
+    }
+
+    a { color: var(--gold); }
+    a:hover, a:focus-visible { text-decoration-thickness: 2px; }
+    :focus-visible {
+      outline: 3px solid var(--cream);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(44rem, 100%);
+      margin: 0 auto;
+      padding-left: calc(16px + var(--safe-l));
+      padding-right: calc(16px + var(--safe-r));
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      padding: calc(28px + var(--safe-t)) 0 8px;
+    }
+    .snow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .snow i {
+      position: absolute;
+      top: -8%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(243, 236, 223, 0.85);
+      animation: fall linear infinite;
+    }
+    .snow i:nth-child(1) { left: 6%; animation-duration: 11s; animation-delay: -2s; }
+    .snow i:nth-child(2) { left: 18%; width: 5px; height: 5px; animation-duration: 14s; animation-delay: -7s; }
+    .snow i:nth-child(3) { left: 29%; animation-duration: 9s; animation-delay: -4s; }
+    .snow i:nth-child(4) { left: 41%; width: 4px; height: 4px; animation-duration: 16s; animation-delay: -1s; }
+    .snow i:nth-child(5) { left: 53%; animation-duration: 12s; animation-delay: -9s; }
+    .snow i:nth-child(6) { left: 64%; width: 5px; height: 5px; animation-duration: 10s; animation-delay: -3s; }
+    .snow i:nth-child(7) { left: 76%; animation-duration: 15s; animation-delay: -6s; }
+    .snow i:nth-child(8) { left: 88%; width: 4px; height: 4px; animation-duration: 13s; animation-delay: -8s; }
+    @keyframes fall {
+      to { transform: translateY(120vh); }
+    }
+    .twinkle { animation: twinkle 2.8s ease-in-out infinite; }
+    .twinkle:last-child { animation-delay: -1.2s; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .kicker {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    h1 {
+      font-family: Georgia, "Iowan Old Style", Palatino, serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 0 0 14px;
+      color: var(--cream);
+    }
+    .confirmed {
+      display: inline-block;
+      margin: 0 0 16px;
+      padding: 6px 12px;
+      background: var(--gold);
+      color: var(--green);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .when, .where { margin: 0 0 8px; }
+    .where a, .links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--gold);
+      text-underline-offset: 3px;
+    }
+    .links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 8px 0 16px;
+    }
+    .links a {
+      padding: 8px 14px;
+      border: 1px solid var(--gold);
+    }
+    .shout {
+      margin: 8px 0 16px;
+      padding: 0 0 0 14px;
+      border-left: 4px solid var(--gold);
+    }
+    .shout p {
+      margin: 0;
+      font-family: Georgia, "Iowan Old Style", Palatino, serif;
+      font-size: 1.35rem;
+      line-height: 1.35;
+      color: var(--cream);
+    }
+    .deposit {
+      margin: 0 0 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--gold);
+      color: var(--cream);
+    }
+    .deposit strong { color: var(--gold); }
+    .banter { margin: 0 0 8px; color: var(--cream); }
+
+    main { padding-bottom: calc(36px + var(--safe-b)); }
+    section { margin: 28px auto; }
+    h2 {
+      font-family: Georgia, "Iowan Old Style", Palatino, serif;
+      font-size: 1.6rem;
+      line-height: 1.2;
+      margin: 0 0 8px;
+      color: var(--cream);
+    }
+    .lead { margin: 0 0 16px; color: var(--cream); }
+
+    .cards { display: grid; gap: 12px; }
+    .card {
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 14px 14px 12px;
+      border-top: 6px solid var(--gold);
+    }
+    .card.pending { border-top-color: var(--red); }
+    .card h3 {
+      font-family: Georgia, "Iowan Old Style", Palatino, serif;
+      font-size: 1.5rem;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .badge {
+      display: inline-block;
+      margin: 0 0 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .badge.ordered { background: var(--green-mid); color: var(--cream); }
+    .badge.naughty { background: var(--red); color: #fff8ee; }
+    .nudge {
+      margin: 0 0 10px;
+      color: var(--red-ink);
+      font-weight: 700;
+    }
+    .courses {
+      display: grid;
+      gap: 6px;
+      margin: 0;
+    }
+    .courses div {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr;
+      gap: 8px;
+      align-items: baseline;
+    }
+    .courses dt {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .courses dd { margin: 0; color: var(--ink); }
+    .courses dd.empty { color: var(--red-ink); font-weight: 700; }
+    .gag {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 10px 0 0;
+      padding: 8px 10px;
+      background: var(--gold-deep);
+      color: var(--ink);
+      border-radius: 8px;
+    }
+    .gag p { margin: 0; }
+    .bone { flex: 0 0 auto; margin-top: 2px; color: var(--red); }
+    .panel {
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 16px 14px;
+      border-top: 6px solid var(--gold);
+    }
+    .panel h2 { color: var(--ink); }
+    .panel p { margin: 0 0 10px; }
+    .panel p:last-child { margin-bottom: 0; }
+    .songs { list-style: none; padding: 0; margin: 0; }
+    .songs li {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem 0.55rem;
+      align-items: baseline;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+    }
+    .songs li:first-child { border-top: 0; }
+    .song { font-weight: 700; }
+    .by { color: var(--muted); }
+    .err { color: #ffd0d0; }
+
+    footer {
+      padding: 8px 0 calc(28px + var(--safe-b));
+      color: var(--gold);
+    }
+    footer p { margin: 0; }
+
+    @media (min-width: 700px) {
+      h1 { font-size: 3rem; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .links { flex-direction: row; flex-wrap: wrap; }
+    }
+    @media (min-width: 800px) {
+      .wide, header .wrap, footer .wrap { width: min(68rem, 100%); }
+      header .wrap > * { max-width: 40rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .snow { display: none; }
+      .twinkle { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the orders</a>
+  <header>
+    <div class="snow" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="wrap">
+      <p class="kicker"><span class="twinkle" aria-hidden="true">✦</span> Fantasy football <span class="twinkle" aria-hidden="true">✦</span></p>
+      <h1>Christmas meal</h1>
+      <p class="confirmed">8 of us confirmed</p>
+      <p class="when">Saturday 19 December 2026, 5:30pm</p>
+      <p class="where"><a href="https://www.thewhitecrossrichmond.com">The White Cross</a>, Richmond. Practically home turf.</p>
+      <p class="links">
+        <a href="https://www.thewhitecrossrichmond.com/wp-content/uploads/sites/181/2026/09/Cross-Feast.pdf">Christmas menu (PDF)</a>
+      </p>
+      <blockquote class="shout">
+        <p>Matty's done a cracking job organising this.</p>
+      </blockquote>
+      <p class="deposit"><strong>A £10 deposit.</strong> Matty is collecting it. Have a word with him when you can.</p>
+      <p class="banter">We're 40. Reading glasses are allowed on the table, backs are allowed an opinion, and an early night is a respectable result. Dad jokes come complimentary with the turkey.</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap wide" aria-labelledby="orders-heading">
+      <h2 id="orders-heading">Who's eating what</h2>
+      <p class="lead" id="tally">Loading the orders…</p>
+      <div class="cards" id="cards"></div>
+      <noscript>
+        <p>The orders are in a small data file and need JavaScript to show. The meal is still Saturday 19 December 2026, 5:30pm, at The White Cross, Richmond.</p>
+      </noscript>
+    </section>
+
+    <section class="wrap wide" aria-labelledby="traditions-heading">
+      <div class="panel">
+        <h2 id="traditions-heading">Traditions</h2>
+        <p>Yak dancing optional but encouraged. When this lot were young gentlemen, they danced around the yak. The knees can sit this one out. The story stays.</p>
+      </div>
+    </section>
+
+    <section class="wrap wide" aria-labelledby="sing-heading">
+      <div class="panel">
+        <h2 id="sing-heading">Post-pudding singalong</h2>
+        <p>They love a sing-song. The one this table actually wants, if everyone is still awake:</p>
+        <ul class="songs">
+          <li>
+            <span class="song">Fairytale of New York</span>
+            <span class="by">— The Pogues</span>
+          </li>
+        </ul>
+        <p>Two more a pub will always forgive, if the voices hold. Humming counts.</p>
+        <ul class="songs">
+          <li>
+            <span class="song">Merry Christmas Everybody</span>
+            <span class="by">— Slade</span>
+          </li>
+          <li>
+            <span class="song">I Wish It Could Be Christmas Everyday</span>
+            <span class="by">— Wizzard</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Saturday 19 December 2026, The White Cross, Richmond.</p>
+    </div>
+  </footer>
+
+  <script>
+    var courses = [
+      ["starter", "Starter"],
+      ["main", "Main"],
+      ["pudding", "Pudding"]
+    ];
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+      });
+    }
+
+    function bone() {
+      return '<svg class="bone" viewBox="0 0 64 28" width="44" height="20" aria-hidden="true" focusable="false">' +
+        '<g fill="currentColor">' +
+        '<circle cx="12" cy="8" r="7"/>' +
+        '<circle cx="12" cy="20" r="7"/>' +
+        '<circle cx="52" cy="8" r="7"/>' +
+        '<circle cx="52" cy="20" r="7"/>' +
+        '<rect x="14" y="8" width="36" height="12" rx="4"/>' +
+        "</g></svg>";
+    }
+
+    function cardHtml(guest, pending) {
+      var missing = courses.filter(function (pair) { return !guest[pair[0]]; });
+      var done = missing.length === 0;
+      var html = '<article class="card' + (done ? "" : " pending") + '">';
+      html += "<h3>" + escapeHtml(guest.name) + "</h3>";
+      if (done) {
+        html += '<p class="badge ordered">Ordered</p>';
+      } else {
+        html += '<p class="badge naughty">' + escapeHtml(pending.badge) + "</p>";
+        html += '<p class="nudge">' + escapeHtml(pending.line) + "</p>";
+      }
+      html += '<dl class="courses">';
+      courses.forEach(function (pair) {
+        var value = guest[pair[0]];
+        html += "<div><dt>" + pair[1] + "</dt><dd" + (value ? "" : ' class="empty"') + ">" +
+          escapeHtml(value || "Not ordered yet") + "</dd></div>";
+      });
+      html += "</dl>";
+      if (guest.gag && guest.gag.line) {
+        html += '<div class="gag">' + bone() + "<p>" +
+          (guest.gag.story ? escapeHtml(guest.gag.story) + " " : "") +
+          escapeHtml(guest.gag.line) + ".</p></div>";
+      }
+      html += "</article>";
+      return html;
+    }
+
+    var cards = document.getElementById("cards");
+    var tally = document.getElementById("tally");
+
+    fetch("orders.json")
+      .then(function (res) {
+        if (!res.ok) throw new Error("Could not load the orders");
+        return res.json();
+      })
+      .then(function (data) {
+        var guests = data.guests || [];
+        var pending = data.pending || { badge: "Naughty list", line: "Not ordered yet" };
+        var done = guests.filter(function (guest) {
+          return courses.every(function (pair) { return guest[pair[0]]; });
+        }).length;
+        var waiting = guests.length - done;
+        cards.innerHTML = guests.map(function (guest) { return cardHtml(guest, pending); }).join("");
+        tally.textContent = done + " ordered. " + waiting + " still to let Matty know.";
+        window.__christmasMeal = { guests: guests, done: done, waiting: waiting };
+      })
+      .catch(function () {
+        tally.textContent = "The orders didn't load. Have another look in a minute.";
+        tally.className = "lead err";
+      });
+  </script>
+</body>
+</html>
