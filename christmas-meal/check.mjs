@@ -22,33 +22,43 @@ function assert(ok, message) {
 
 const names = orders.guests.map((guest) => guest.name);
 assert(
-  names.join(",") === "Matt,Nial,James,Karim,Darren,Jason,Liam,Chris",
+  names.join(",") === "Darren,Nial,Karim,James,Liam,Chris,Jason",
   "guest list"
 );
+assert(!names.includes("Matt"), "Matt is off the order list");
 for (const guest of orders.guests) {
   assert(/^[A-Za-z]+$/.test(guest.name), "first name only: " + guest.name);
+  assert(!guest.gag, "no gag on " + guest.name);
 }
 const byName = Object.fromEntries(orders.guests.map((guest) => [guest.name, guest]));
-assert(byName.Liam.starter === "Soup" && byName.Liam.main === "Turkey" && byName.Liam.pudding === "Clementine posset", "Liam's order");
-assert(byName.Chris.starter === "Croquettes" && byName.Chris.main === "Turkey" && byName.Chris.pudding === "Brownie", "Chris's order");
-assert(byName.Chris.gag && byName.Chris.gag.line === "Brownie, not a Bonio", "Chris gag");
-for (const name of ["Matt", "Nial", "James", "Karim", "Darren", "Jason"]) {
-  const guest = byName[name];
-  assert(!guest.starter && !guest.main && !guest.pudding, name + " not ordered");
-}
+assert(byName.Darren.starter === "Soup" && byName.Darren.main === "Turkey" && byName.Darren.pudding === "Dark chocolate brownie", "Darren");
+assert(byName.Nial.starter === "Sourdough" && byName.Nial.main === "Beef" && byName.Nial.pudding === "Dark chocolate brownie", "Nial");
+assert(byName.Karim.starter === "Soup" && byName.Karim.main === "Turkey" && byName.Karim.pudding === "Christmas pudding", "Karim");
+assert(byName.James.starter === "Soup" && byName.James.main === "Beef" && byName.James.pudding === "Clementine posset", "James");
+assert(byName.Liam.starter === "Soup" && byName.Liam.main === "Turkey" && byName.Liam.pudding === "Clementine posset", "Liam");
+assert(byName.Chris.starter === "Croquettes" && byName.Chris.main === "Turkey" && byName.Chris.pudding === "Brownie", "Chris");
+assert(!byName.Jason.starter && !byName.Jason.main && !byName.Jason.pudding, "Jason not ordered");
 
 const blob = page + "\n" + JSON.stringify(orders);
 assert(/noindex,\s*nofollow/.test(page), "noindex");
 assert(robots.includes("Disallow: /christmas-meal"), "robots disallow");
 assert(!home.includes("christmas-meal"), "not linked from the home page");
-assert(page.includes("8 of us confirmed"), "confirmed line");
+assert(page.includes("Happy Christmas."), "welcome");
 assert(page.includes("Matty's done a cracking job organising this."), "shout-out");
-assert(page.includes("£10 deposit"), "deposit");
-assert(page.includes("Yak dancing optional but encouraged"), "yak");
+assert(page.includes("Saturday 19 December 2026, 5:30pm"), "date from the existing page");
+assert(!page.includes("Sat 19 Dec"), "abbreviated date not used");
+assert(page.includes("Riverside (off Water Lane), Richmond, Surrey") && page.includes("TW9 1TH"), "address");
+assert(page.includes("Menu (PDF)") && page.includes("Directions") && page.includes(">Website<"), "buttons");
+assert(page.includes("google.com/maps/search/"), "directions link");
+assert(page.includes("https://www.thewhitecrossrichmond.com/wp-content/uploads/sites/181/2026/09/Cross-Feast.pdf"), "menu pdf");
+assert(page.includes("https://www.thewhitecrossrichmond.com"), "website");
 assert(page.includes("Fairytale of New York") && page.includes("The Pogues"), "singalong");
-assert(page.includes("thewhitecrossrichmond.com") && page.includes("Cross-Feast.pdf"), "links");
+assert(page.includes("Not ordered yet"), "plain missing order");
+assert(page.includes(">Totals<"), "tally heading");
+assert(page.includes('escapeHtml(item.name) + " x" + item.count'), "tally format");
 assert(page.includes("prefers-reduced-motion"), "reduced motion");
-assert(!/sort code|iban|account number|monzo|revolut|paypal|@[a-z0-9.-]+\.[a-z]{2,}/i.test(blob), "no bank or contact details");
+assert(!/sort code|iban|account number|monzo|revolut|paypal|020 8940|@[a-z0-9.-]+\.[a-z]{2,}/i.test(blob), "no bank or contact details");
+assert(!/naughty|come on lads|yak|bonio|reading glasses|dad joke|home turf|humming|young gentlemen/i.test(blob), "jokey copy removed");
 assert(!/it was christmas eve babe|the boys of the nypd|i could have been someone/i.test(page), "no quoted lyrics");
 
 if (failed) {
