@@ -1,44 +1,28 @@
 {
-  "pending": {
-    "badge": "Naughty list",
-    "line": "Come on lads, let Matty know!"
-  },
   "guests": [
     {
-      "name": "Matt",
-      "starter": null,
-      "main": null,
-      "pudding": null
+      "name": "Darren",
+      "starter": "Soup",
+      "main": "Turkey",
+      "pudding": "Dark chocolate brownie"
     },
     {
       "name": "Nial",
-      "starter": null,
-      "main": null,
-      "pudding": null
-    },
-    {
-      "name": "James",
-      "starter": null,
-      "main": null,
-      "pudding": null
+      "starter": "Sourdough",
+      "main": "Beef",
+      "pudding": "Dark chocolate brownie"
     },
     {
       "name": "Karim",
-      "starter": null,
-      "main": null,
-      "pudding": null
+      "starter": "Soup",
+      "main": "Turkey",
+      "pudding": "Christmas pudding"
     },
     {
-      "name": "Darren",
-      "starter": null,
-      "main": null,
-      "pudding": null
-    },
-    {
-      "name": "Jason",
-      "starter": null,
-      "main": null,
-      "pudding": null
+      "name": "James",
+      "starter": "Soup",
+      "main": "Beef",
+      "pudding": "Clementine posset"
     },
     {
       "name": "Liam",
@@ -50,11 +34,13 @@
       "name": "Chris",
       "starter": "Croquettes",
       "main": "Turkey",
-      "pudding": "Brownie",
-      "gag": {
-        "story": "One year a Christmas biscuit turned out to be a dog biscuit.",
-        "line": "Brownie, not a Bonio"
-      }
+      "pudding": "Dark chocolate brownie"
+    },
+    {
+      "name": "Jason",
+      "starter": null,
+      "main": null,
+      "pudding": null
     }
   ]
 }
