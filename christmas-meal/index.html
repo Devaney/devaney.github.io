@@ -166,6 +166,7 @@
     .btn:focus-visible { outline-color: var(--cream); }
 
     main { padding: 12px 0 calc(28px + var(--safe-b)); }
+    main > section + section { margin-top: 1.5rem; }
     h2 {
       font-family: Georgia, "Iowan Old Style", Palatino, serif;
       font-size: 1.7rem;
@@ -209,15 +210,20 @@
       background: var(--card);
       color: var(--ink);
       border-radius: 14px;
-      padding: 14px 14px 10px;
+      padding: 0;
       margin: 0 0 12px;
       border-top: 6px solid var(--red);
     }
-    .card h3 {
+    .card summary {
+      min-height: 52px;
+      padding: 12px 14px;
       font-family: Georgia, "Iowan Old Style", Palatino, serif;
-      font-size: 1.55rem;
-      margin: 0 0 8px;
+      font-size: 1.45rem;
+      font-weight: 700;
     }
+    .card .courses,
+    .card .unknown { padding: 0 14px 14px; }
+    .unknown { margin: 0; }
     .courses { margin: 0; display: grid; gap: 6px; }
     .courses div {
       display: grid;
@@ -236,7 +242,38 @@
     .courses dd { margin: 0; }
     .empty { color: var(--muted); }
 
+    summary {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "";
+      margin-left: auto;
+      flex: 0 0 auto;
+      width: 10px;
+      height: 10px;
+      border-right: 3px solid currentColor;
+      border-bottom: 3px solid currentColor;
+      transform: translateY(-3px) rotate(45deg);
+    }
+    details[open] > summary::after { transform: translateY(3px) rotate(225deg); }
+    summary:focus-visible { outline-offset: -3px; }
+
     .sheet-wrap { display: none; }
+    .sheet-wrap > summary {
+      min-height: 52px;
+      padding: 12px 16px;
+      background: var(--gold);
+      color: var(--green);
+      font-size: 1.15rem;
+      font-weight: 700;
+      border-radius: 14px;
+    }
+    .sheet-wrap[open] > summary { border-radius: 14px 14px 0 0; }
     .sheet {
       width: 100%;
       border-collapse: collapse;
@@ -279,6 +316,19 @@
     .songs li:first-child { border-top: 0; }
     .song { font-weight: 700; }
     .by { color: var(--muted); }
+
+    .day-box {
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 14px 14px 8px;
+      border-top: 6px solid var(--red);
+    }
+    .day-box h2 { color: var(--ink); font-size: 1.45rem; }
+    .day-box p { margin: 0 0 10px; }
+    .day-box ul { margin: 0 0 8px; padding-left: 1.2rem; }
+    .day-box li { margin: 0 0 8px; }
+    .day-box a { color: #7a1830; }
 
     @media (min-width: 700px) {
       .title-row {
@@ -377,12 +427,24 @@
   </header>
 
   <main>
+    <section class="wrap" aria-labelledby="day-heading">
+      <div class="day-box">
+        <h2 id="day-heading">5:30's quite late, so what are we doing all day?</h2>
+        <p>Liam's suggestion, if you want to make a day of it.</p>
+        <ul>
+          <li>The Library pub</li>
+          <li><a href="https://librarypot.uk/">Library Pot</a>, a board game cafe in Richmond</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="wrap" aria-labelledby="orders-heading">
       <h2 id="orders-heading">Orders</h2>
       <p class="status" id="status">Loading the orders…</p>
       <div id="totals"></div>
       <div class="cards" id="cards"></div>
-      <div class="sheet-wrap">
+      <details class="sheet-wrap">
+        <summary>Each order</summary>
         <table class="sheet">
           <thead>
             <tr>
@@ -394,7 +456,7 @@
           </thead>
           <tbody id="sheet-body"></tbody>
         </table>
-      </div>
+      </details>
       <noscript>
         <p>The orders need JavaScript to show. Saturday 19 December 2026, 5:30pm, The White Cross, Richmond.</p>
       </noscript>
@@ -406,6 +468,7 @@
         <li><span class="song">Fairytale of New York</span> <span class="by">— The Pogues</span></li>
         <li><span class="song">Merry Christmas Everybody</span> <span class="by">— Slade</span></li>
         <li><span class="song">I Wish It Could Be Christmas Everyday</span> <span class="by">— Wizzard</span></li>
+        <li><span class="song">Dance Around the Yak</span> <span class="by">— The Heston Lads</span></li>
       </ul>
     </section>
   </main>
@@ -423,14 +486,17 @@
       });
     }
 
+    var unknownLabel = "Order unknown, TBC";
+
     function dish(value) {
-      return value ? escapeHtml(value) : "Not ordered yet";
+      return escapeHtml(value);
     }
 
     function totalsHtml(guests) {
       var blocks = courses.map(function (pair) {
         var counts = {};
         guests.forEach(function (guest) {
+          if (guest.unknown) return;
           var value = guest[pair[0]];
           if (!value) return;
           counts[value] = (counts[value] || 0) + 1;
@@ -465,17 +531,19 @@
         var guests = data.guests || [];
         totals.innerHTML = totalsHtml(guests);
         cards.innerHTML = guests.map(function (guest) {
-          var rows = courses.map(function (pair) {
-            var value = guest[pair[0]];
-            return "<div><dt>" + pair[1] + "</dt><dd" + (value ? "" : ' class="empty"') + ">" + dish(value) + "</dd></div>";
-          }).join("");
-          return '<article class="card"><h3>' + escapeHtml(guest.name) + '</h3><dl class="courses">' + rows + "</dl></article>";
+          var body = guest.unknown
+            ? '<p class="unknown">' + unknownLabel + "</p>"
+            : "<dl class=\"courses\">" + courses.map(function (pair) {
+              return "<div><dt>" + pair[1] + "</dt><dd>" + dish(guest[pair[0]]) + "</dd></div>";
+            }).join("") + "</dl>";
+          return '<details class="card"><summary>' + escapeHtml(guest.name) + "</summary>" + body + "</details>";
         }).join("");
         sheetBody.innerHTML = guests.map(function (guest) {
-          var cells = courses.map(function (pair) {
-            var value = guest[pair[0]];
-            return "<td" + (value ? "" : ' class="empty"') + ">" + dish(value) + "</td>";
-          }).join("");
+          var cells = guest.unknown
+            ? '<td colspan="3">' + unknownLabel + "</td>"
+            : courses.map(function (pair) {
+              return "<td>" + dish(guest[pair[0]]) + "</td>";
+            }).join("");
           return "<tr><th scope=\"row\">" + escapeHtml(guest.name) + "</th>" + cells + "</tr>";
         }).join("");
         loading.remove();
