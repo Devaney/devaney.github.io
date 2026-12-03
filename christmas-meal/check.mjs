@@ -22,10 +22,9 @@ function assert(ok, message) {
 
 const names = orders.guests.map((guest) => guest.name);
 assert(
-  names.join(",") === "Darren,Nial,Karim,James,Liam,Chris,Jason",
+  names.join(",") === "Darren,Nial,Karim,James,Liam,Chris,Jason,Matt",
   "guest list"
 );
-assert(!names.includes("Matt"), "Matt is off the order list");
 for (const guest of orders.guests) {
   assert(/^[A-Za-z]+$/.test(guest.name), "first name only: " + guest.name);
   assert(!guest.gag, "no gag on " + guest.name);
@@ -37,7 +36,8 @@ assert(byName.Karim.starter === "Soup" && byName.Karim.main === "Turkey" && byNa
 assert(byName.James.starter === "Soup" && byName.James.main === "Beef" && byName.James.pudding === "Clementine posset", "James");
 assert(byName.Liam.starter === "Soup" && byName.Liam.main === "Turkey" && byName.Liam.pudding === "Clementine posset", "Liam");
 assert(byName.Chris.starter === "Croquettes" && byName.Chris.main === "Turkey" && byName.Chris.pudding === "Dark chocolate brownie", "Chris");
-assert(!byName.Jason.starter && !byName.Jason.main && !byName.Jason.pudding, "Jason not ordered");
+assert(byName.Jason.starter === "Soup" && byName.Jason.main === "Turkey" && byName.Jason.pudding === "Clementine posset", "Jason");
+assert(byName.Matt.unknown === true && !byName.Matt.starter && !byName.Matt.main && !byName.Matt.pudding, "Matt unknown");
 
 const blob = page + "\n" + JSON.stringify(orders);
 assert(/noindex,\s*nofollow/.test(page), "noindex");
@@ -53,12 +53,20 @@ assert(page.includes("google.com/maps/search/"), "directions link");
 assert(page.includes("https://www.thewhitecrossrichmond.com/wp-content/uploads/sites/181/2026/09/Cross-Feast.pdf"), "menu pdf");
 assert(page.includes("https://www.thewhitecrossrichmond.com"), "website");
 assert(page.includes("Fairytale of New York") && page.includes("The Pogues"), "singalong");
-assert(page.includes("Not ordered yet"), "plain missing order");
+assert(page.includes("Dance Around the Yak") && page.includes("The Heston Lads"), "yak song");
+assert(page.includes("Order unknown, TBC"), "unknown order");
+assert(page.includes("<details") && page.includes("<summary>"), "collapsible orders");
+assert(!/<details[^>]*\sopen/.test(page), "orders collapsed by default");
+assert(page.includes("5:30's quite late, so what are we doing all day?"), "day heading");
+assert(page.includes(">The Library pub</li>"), "library pub as plain text");
+assert(page.includes('href="https://librarypot.uk/"'), "library pot link");
+assert(page.includes("if (guest.unknown) return;"), "unknown left out of totals");
 assert(page.includes(">Totals<"), "tally heading");
 assert(page.includes('escapeHtml(item.name) + " x" + item.count'), "tally format");
 assert(page.includes("prefers-reduced-motion"), "reduced motion");
-assert(!/sort code|iban|account number|monzo|revolut|paypal|020 8940|@[a-z0-9.-]+\.[a-z]{2,}/i.test(blob), "no bank or contact details");
-assert(!/naughty|come on lads|yak|bonio|reading glasses|dad joke|home turf|humming|young gentlemen/i.test(blob), "jokey copy removed");
+assert(!/sort code|iban|account number|monzo|revolut|paypal|020 8940|07930|@[a-z0-9.-]+\.[a-z]{2,}/i.test(blob), "no bank or contact details");
+assert(!/not ordered/i.test(blob), "no not-ordered wording");
+assert(!/naughty|come on lads|bonio|reading glasses|dad joke|home turf|humming|young gentlemen/i.test(blob), "jokey copy removed");
 assert(!/it was christmas eve babe|the boys of the nypd|i could have been someone/i.test(page), "no quoted lyrics");
 
 if (failed) {
