@@ -1,3 +1,9 @@
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
+
 (function () {
   var menuButton = document.getElementById('menu-btn-js');
   var nav = document.getElementById('stickyheader');
