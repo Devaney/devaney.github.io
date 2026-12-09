@@ -4,7 +4,7 @@ This page lists only people whose death is confirmed. Confirmation comes from th
 
 The testimony rule, dated 15 Nov 2026, is keyed by person ID. For roots `P058` and `P059`, the generator includes that person, their siblings, every ancestor, and those ancestors' siblings. From `P002` it includes only that person's parents and older (including those ancestors' siblings), not anyone in the same generation. Anyone explicitly marked Living in the spreadsheet is not published, even if they fall inside a testimony line.
 
-Anyone else whose status is unclear is left out when the data file is built — not in the browser. Parent and partner links are kept only when both people are included. Sibling links between included people are derived from shared parents, even if those parents are not themselves included.
+Anyone else whose status is unclear is left out when the data file is built, rather than in the browser. Parent and partner links are kept only when both people are included. Sibling links between included people are derived from shared parents, even if those parents are not themselves included.
 
 The spreadsheet is not in this repository.
 

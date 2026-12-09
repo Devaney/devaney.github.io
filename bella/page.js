@@ -2,7 +2,7 @@
   "use strict";
 
   // In-page nav: scroll the section to just below the sticky nav.
-  // Do not scrollIntoView the chip — that used to fight the section jump.
+  // Do not scrollIntoView the chip. That used to fight the section jump.
   var nav = document.querySelector(".topbars") || document.querySelector(".nav");
 
   function openDetailsFor(el) {
@@ -58,7 +58,7 @@
     }
   });
 
-  // Open all / Close all — subjects section only
+  // Open all / Close all, for the subjects section only
   document.querySelectorAll("[data-fold]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var root = document.querySelector(btn.getAttribute("data-root") || "#subjects");

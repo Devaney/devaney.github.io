@@ -1,7 +1,17 @@
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/sw.js').catch(function () {});
-  });
+  navigator.serviceWorker.getRegistrations().then(function (regs) {
+    regs.forEach(function (reg) {
+      reg.unregister();
+    });
+  }).catch(function () {});
+}
+
+if (window.caches) {
+  caches.keys().then(function (keys) {
+    keys.forEach(function (key) {
+      caches.delete(key);
+    });
+  }).catch(function () {});
 }
 
 (function () {
