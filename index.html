@@ -12,7 +12,10 @@ __        __   _ _   _   _      _ _
    \_/\_/ \___|_|_| |_| |_|\___|_|_|\___/ -->
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preload" as="image" href="/images/liams-hero-bg.jpg" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+    href="/images/liams-hero-bg.avif"
+    imagesrcset="/images/liams-hero-bg-800.avif 800w, /images/liams-hero-bg.avif 1000w"
+    imagesizes="(max-width: 699px) 150vh, 100vw">
   <title>About | Liam Devaney, Head of UX Engineering</title>
   <meta name="description" content="Liam Devaney is Head of UX Engineering. He leads multi-team engineering across UI, platform and AI, and ships end to end through AI systems.">
   <link rel="canonical" href="https://liamdevaney.com/">
@@ -92,6 +95,19 @@ __        __   _ _   _   _      _ _
   <button class="menu-btn" id="menu-btn-js" type="button" aria-expanded="false" aria-controls="stickyheader">Menu</button>
 
   <header id="home">
+
+    <picture class="hero-media">
+      <source type="image/avif"
+        srcset="/images/liams-hero-bg-800.avif 800w, /images/liams-hero-bg.avif 1000w"
+        sizes="(max-width: 699px) 150vh, 100vw">
+      <source type="image/webp"
+        srcset="/images/liams-hero-bg-800.webp 800w, /images/liams-hero-bg.webp 1000w"
+        sizes="(max-width: 699px) 150vh, 100vw">
+      <img src="/images/liams-hero-bg.jpg"
+        srcset="/images/liams-hero-bg-800.jpg 800w, /images/liams-hero-bg.jpg 1000w"
+        sizes="(max-width: 699px) 150vh, 100vw"
+        width="1000" height="491" alt="" fetchpriority="high" decoding="async">
+    </picture>
 
     <div class="container">
       <h1>Liam Devaney</h1>
